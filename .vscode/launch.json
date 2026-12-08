@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🚀 Run All (Auto: Data + Train + Detect)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_all.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "🎨 Generate Synthetic Data Only",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/generate_synthetic_data.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": ["--samples", "2000", "--output", "helmet_dataset"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "🏋️ Train Model Only",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/auto_train.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": ["--train", "--epochs", "50", "--model", "n"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "🎥 Detect Only (Best Model)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/auto_train.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": ["--detect", "--model-path", "runs/helmet_train/weights/best.pt"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "⚡ Quick Start (Demo - Person Only)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/quick_start.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "🎯 Helmet Detector (Interactive Menu)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/helmet_detector.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  ]
+}

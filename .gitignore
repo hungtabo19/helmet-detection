@@ -27,10 +27,10 @@ data.yaml
 *.mov
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
+# .vscode/ is intentionally tracked for project configuration
 
 # OS
 .DS_Store

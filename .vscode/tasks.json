@@ -1,0 +1,95 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🔧 Setup Virtual Environment",
+      "type": "shell",
+      "command": "setup_venv.bat",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Tạo venv và cài đặt requirements.txt"
+    },
+    {
+      "label": "📦 Install Requirements",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/Scripts/pip.exe",
+      "args": ["install", "-r", "requirements.txt"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Cài đặt dependencies trong venv"
+    },
+    {
+      "label": "🎨 Generate Synthetic Data",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/Scripts/python.exe",
+      "args": ["generate_synthetic_data.py", "--samples", "2000"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Tạo dataset tổng hợp 2000 samples"
+    },
+    {
+      "label": "🏋️ Train YOLOv11n (50 epochs)",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/Scripts/python.exe",
+      "args": ["auto_train.py", "--train", "--epochs", "50", "--model", "n"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Train model YOLOv11n với dataset hiện có"
+    },
+    {
+      "label": "🎥 Run Detection (Best Model)",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/Scripts/python.exe",
+      "args": ["auto_train.py", "--detect", "--model-path", "runs/helmet_train/weights/best.pt"],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Chạy detection realtime với model đã train"
+    },
+    {
+      "label": "🚀 Run All (Data + Train + Detect)",
+      "type": "shell",
+      "command": "${workspaceFolder}/venv/Scripts/python.exe",
+      "args": ["run_all.py"],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Toàn tự động: tạo data → train → detect"
+    },
+    {
+      "label": "🧹 Clean Build Artifacts",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "rmdir /s /q runs 2>nul & rmdir /s /q helmet_dataset 2>nul & rmdir /s /q __pycache__ 2>nul & del *.jpg 2>nul & del *.pt 2>nul"],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": [],
+      "detail": "Xóa thư mục runs, dataset, cache"
+    }
+  ]
+}
