@@ -1,0 +1,13 @@
+# Template file data.yaml cho dataset helmet detection
+# Copy file này thành data.yaml và chỉnh sửa đường dẫn phù hợp
+
+path: ./helmet_dataset  # Thư mục gốc dataset
+train: train/images     # Thư mục ảnh train
+val: val/images         # Thư mục ảnh validation
+test: test/images       # Thư mục ảnh test (tùy chọn)
+
+# Số lượng classes
+nc: 3
+
+# Tên classes (phải khớp với file label .txt)
+names: ['helmet', 'no_helmet', 'person']
